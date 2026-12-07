@@ -1,5 +1,4 @@
-pg_tileserv
-pg_tileserv.exe
+windows/
 *.code-workspace
 docs/
 public/

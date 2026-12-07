@@ -41,6 +41,32 @@ SET DATABASE_URL=postgresql://username:password@host/dbname
 pg_tileserv.exe
 ```
 
+### Build from source on Windows
+
+Install Go 1.24.2 or later. From the repository root, run these commands in PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force .\windows | Out-Null
+go build -o .\windows\pg_tileserv.exe .
+```
+
+This creates `windows\pg_tileserv.exe`. Use the launcher below to run it with settings from `windows\.env`.
+
+To launch it using a local environment file, create `windows\.env` with:
+
+```dotenv
+DATABASE_URL=postgresql://username:password@localhost:5432/dbname
+TS_HTTPPORT=7800
+```
+
+`TS_HTTPPORT` is optional and defaults to `7800`; the PostgreSQL port belongs in the `DATABASE_URL`. Run the server from the repository root with:
+
+```powershell
+.\run-pg-tileserver.ps1
+```
+
+The local `windows\.env` file is ignored by Git.
+
 ### PostgreSQL not on 5432
 
 If your PostgreSQL is not running on unix socket or 5432 port, you can specify the port as part of the URL
